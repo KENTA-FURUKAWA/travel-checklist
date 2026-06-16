@@ -3,33 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>旅行の持ち物リスト</title>
+<title id="page-title">旅行の持ち物リスト</title>
 <meta name="theme-color" content="#18181b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="旅行リスト">
 <link rel="manifest" id="manifest-link">
 <style>
-:root {
-  --bg:#18181b; --bg2:#27272a; --bg3:#3f3f46;
-  --text:#fafafa; --text2:#a1a1aa; --text3:#71717a;
-  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.16);
-  --accent:#4ade80; --accent-dim:rgba(74,222,128,0.12);
-  --radius:12px; --radius-sm:8px;
-}
+:root{--bg:#18181b;--bg2:#27272a;--bg3:#3f3f46;--text:#fafafa;--text2:#a1a1aa;--text3:#71717a;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.16);--accent:#4ade80;--accent-dim:rgba(74,222,128,0.12);--radius:12px;--radius-sm:8px;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;min-height:100%;}
 .app{max-width:520px;margin:0 auto;padding:0 0 90px;}
 
 .header{padding:48px 16px 12px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:0.5px solid var(--border);}
 .header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.app-title{font-size:22px;font-weight:700;letter-spacing:-0.5px;}
+.app-title-wrap{display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:0;}
+.app-title{font-size:20px;font-weight:700;letter-spacing:-0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .app-title span{color:var(--accent);}
-.header-btns{display:flex;gap:6px;align-items:center;}
+.title-edit-icon{font-size:13px;color:var(--text3);flex-shrink:0;}
+.header-btns{display:flex;gap:6px;align-items:center;flex-shrink:0;}
 .icon-btn{width:34px;height:34px;border-radius:50%;border:0.5px solid var(--border2);background:var(--bg2);color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0;}
 .icon-btn:active{transform:scale(0.92);}
 
-/* Sync indicator */
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background 0.3s;}
 .sync-dot.synced{background:var(--accent);}
 .sync-dot.syncing{background:#facc15;animation:pulse 1s infinite;}
@@ -43,29 +38,31 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .prog-bar{flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;}
 .prog-fill{height:100%;border-radius:2px;transition:width 0.4s ease;}
 .prog-label{font-size:11px;color:var(--text3);width:36px;flex-shrink:0;text-align:right;}
-.m0-color{background:#60a5fa;}
-.m1-color{background:#f472b6;}
-.m2-color{background:#34d399;}
-.m3-color{background:#fb923c;}
+.m0-color{background:#60a5fa;}.m1-color{background:#f472b6;}.m2-color{background:#34d399;}.m3-color{background:#fb923c;}
 
-.tabs-wrap{padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;}
+/* Tabs — larger */
+.tabs-wrap{padding:12px 16px 0;overflow-x:auto;scrollbar-width:none;}
 .tabs-wrap::-webkit-scrollbar{display:none;}
-.tabs{display:flex;gap:6px;white-space:nowrap;}
-.tab{padding:5px 13px;border-radius:20px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tabs{display:flex;gap:8px;white-space:nowrap;}
+.tab{padding:8px 18px;border-radius:22px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-size:14px;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
 .tab.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600;}
 .tab:active{transform:scale(0.96);}
 
 .sections{padding:12px 16px 0;display:flex;flex-direction:column;gap:10px;}
 .section{border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--bg2);}
-.section-head{display:flex;align-items:center;gap:8px;padding:12px 14px;user-select:none;}
+.section-head{display:flex;align-items:center;gap:6px;padding:12px 14px;user-select:none;}
 .section-icon{font-size:16px;width:22px;text-align:center;}
 .section-name{flex:1;font-size:14px;font-weight:500;cursor:pointer;}
 .section-badge{font-size:11px;color:var(--text3);}
 .section-badge.done{color:var(--accent);}
 .chevron{font-size:11px;color:var(--text3);transition:transform 0.2s;cursor:pointer;}
 .chevron.open{transform:rotate(180deg);}
-.cat-edit-btn{font-size:13px;color:var(--text3);padding:3px 5px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
+.cat-edit-btn{font-size:13px;color:var(--text3);padding:3px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
 .cat-edit-btn:active{background:var(--bg3);}
+/* Category move buttons */
+.cat-move-btn{font-size:13px;color:var(--text3);padding:2px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;line-height:1;}
+.cat-move-btn:active{background:var(--bg3);}
+.cat-move-btn:disabled{opacity:0.2;cursor:default;}
 
 .col-header{display:flex;align-items:center;border-top:0.5px solid var(--border);padding:6px 14px;background:var(--bg3);}
 .col-header-label{flex:1;font-size:11px;color:var(--text3);}
@@ -75,11 +72,16 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .items{border-top:0.5px solid var(--border);}
 .item-row{border-bottom:0.5px solid var(--border);}
 .item-row:last-child{border-bottom:none;}
-.item-main{display:flex;align-items:center;gap:6px;padding:10px 14px 4px;}
+.item-main{display:flex;align-items:center;gap:4px;padding:10px 14px 4px;}
+/* Item move buttons */
+.item-move-col{display:flex;flex-direction:column;gap:1px;flex-shrink:0;}
+.item-move-btn{font-size:11px;color:var(--text3);padding:1px 4px;cursor:pointer;border:none;background:none;border-radius:3px;line-height:1.2;}
+.item-move-btn:active{background:var(--bg3);}
+.item-move-btn:disabled{opacity:0.2;cursor:default;}
 .item-text{flex:1;font-size:14px;color:var(--text);word-break:break-all;}
-.item-edit-btn{font-size:13px;color:var(--text3);padding:3px 5px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
+.item-edit-btn{font-size:13px;color:var(--text3);padding:3px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
 .item-edit-btn:active{background:var(--bg3);}
-.item-del-btn{font-size:15px;color:var(--text3);padding:3px 5px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
+.item-del-btn{font-size:15px;color:var(--text3);padding:3px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
 .item-del-btn:active{color:#f87171;}
 .item-edit-row{display:none;padding:0 14px 8px;gap:6px;align-items:center;}
 .item-edit-row.visible{display:flex;}
@@ -93,10 +95,8 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .mcb:active{transform:scale(0.88);}
 .mcb[data-state="1"]{border-color:transparent;}
 .mcb[data-state="2"]{border-color:#71717a;background:rgba(113,113,122,0.15);color:#71717a;font-size:12px;}
-.mcb.m0[data-state="1"]{background:#60a5fa;}
-.mcb.m1[data-state="1"]{background:#f472b6;}
-.mcb.m2[data-state="1"]{background:#34d399;}
-.mcb.m3[data-state="1"]{background:#fb923c;}
+.mcb.m0[data-state="1"]{background:#60a5fa;}.mcb.m1[data-state="1"]{background:#f472b6;}
+.mcb.m2[data-state="1"]{background:#34d399;}.mcb.m3[data-state="1"]{background:#fb923c;}
 
 .add-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:var(--bg);border-top:0.5px solid var(--border);z-index:20;}
 .add-inner{max-width:520px;margin:0 auto;display:flex;gap:6px;}
@@ -114,7 +114,6 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .done-banner .emoji{font-size:32px;margin-bottom:6px;}
 .done-banner p{color:var(--accent);font-size:14px;font-weight:500;}
 
-/* Loading screen */
 .loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:300;}
 .loading-screen.hidden{display:none;}
 .loading-spinner{width:32px;height:32px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
@@ -135,17 +134,16 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .modal-cancel{padding:8px 16px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);font-size:14px;cursor:pointer;}
 .modal-save{padding:8px 20px;border:none;border-radius:var(--radius-sm);background:var(--accent);color:#000;font-size:14px;font-weight:600;cursor:pointer;}
 
-@media (prefers-color-scheme:light){
+@media(prefers-color-scheme:light){
   :root{--bg:#f4f4f5;--bg2:#ffffff;--bg3:#e4e4e7;--text:#18181b;--text2:#52525b;--text3:#a1a1aa;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--accent:#16a34a;--accent-dim:rgba(22,163,74,0.08);}
-  .add-btn{color:#fff;} .item-save-btn{color:#fff;} .modal-save{color:#fff;}
-  .mcb.m0[data-state="1"]{background:#3b82f6;} .mcb.m1[data-state="1"]{background:#ec4899;}
-  .mcb.m2[data-state="1"]{background:#10b981;} .mcb.m3[data-state="1"]{background:#f97316;}
+  .add-btn{color:#fff;}.item-save-btn{color:#fff;}.modal-save{color:#fff;}
+  .mcb.m0[data-state="1"]{background:#3b82f6;}.mcb.m1[data-state="1"]{background:#ec4899;}
+  .mcb.m2[data-state="1"]{background:#10b981;}.mcb.m3[data-state="1"]{background:#f97316;}
 }
 </style>
 </head>
 <body>
 
-<!-- Loading -->
 <div class="loading-screen" id="loading-screen">
   <div class="loading-spinner"></div>
   <div class="loading-text">データを読み込み中...</div>
@@ -154,7 +152,10 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 <div class="app">
   <div class="header">
     <div class="header-top">
-      <div class="app-title">旅行の持ち物<span>リスト</span></div>
+      <div class="app-title-wrap" onclick="openTitleModal()" title="タイトルを編集">
+        <div class="app-title" id="app-title-display">旅行の持ち物<span>リスト</span></div>
+        <span class="title-edit-icon">✏️</span>
+      </div>
       <div class="header-btns">
         <div class="sync-dot" id="sync-dot" title="同期状態"></div>
         <button class="icon-btn" onclick="openMembersModal()" title="メンバー名を編集">👥</button>
@@ -177,8 +178,25 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 </div>
 <div class="toast" id="toast"></div>
 
+<!-- Title modal -->
+<div class="modal-overlay" id="title-modal" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="modal">
+    <div class="modal-title">✏️ タイトルを変更</div>
+    <div class="modal-sub">アプリのタイトルを入力してください</div>
+    <div class="modal-members">
+      <div class="modal-member-row">
+        <input class="modal-member-input" id="title-modal-input" type="text" maxlength="20" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="document.getElementById('title-modal').classList.remove('visible')">キャンセル</button>
+      <button class="modal-save" onclick="saveTitleModal()">保存</button>
+    </div>
+  </div>
+</div>
+
 <!-- Members modal -->
-<div class="modal-overlay" id="members-modal" onclick="closeMembersModal(event)">
+<div class="modal-overlay" id="members-modal" onclick="if(event.target===this)this.classList.remove('visible')">
   <div class="modal">
     <div class="modal-title">👥 メンバー名を変更</div>
     <div class="modal-sub">名前をタップして編集できます</div>
@@ -191,7 +209,7 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 </div>
 
 <!-- Category modal -->
-<div class="modal-overlay" id="cat-modal" onclick="closeCatModal(event)">
+<div class="modal-overlay" id="cat-modal" onclick="if(event.target===this)this.classList.remove('visible')">
   <div class="modal">
     <div class="modal-title">✏️ カテゴリ名を変更</div>
     <div class="modal-sub" id="cat-modal-sub"></div>
@@ -207,7 +225,6 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
   </div>
 </div>
 
-<!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
@@ -239,37 +256,31 @@ const M_COLORS=["#60a5fa","#f472b6","#34d399","#fb923c"];
 const DEFAULT_MEMBERS=["父","母","息子","娘"];
 
 let data={}, open={}, activeTab="すべて", members=[...DEFAULT_MEMBERS];
+let appTitle="旅行の持ち物リスト";
 let catEditTarget=null;
-let isSaving=false;
-let saveTimer=null;
+let isSaving=false, saveTimer=null;
 
-function setSyncState(state){
-  const dot=document.getElementById('sync-dot');
-  dot.className='sync-dot '+state;
-}
+function setSyncState(s){document.getElementById('sync-dot').className='sync-dot '+s;}
 
-// Firebase保存（デバウンス：連続操作をまとめて1回送信）
 function save(){
   setSyncState('syncing');
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     isSaving=true;
-    set(dbRef,{data,open,members})
+    set(dbRef,{data,open,members,appTitle})
       .then(()=>{setSyncState('synced');isSaving=false;})
       .catch(e=>{console.error(e);setSyncState('error');isSaving=false;showToast('⚠️ 同期に失敗しました');});
   },600);
 }
 
-// Firebaseからリアルタイム受信
-onValue(dbRef, (snapshot)=>{
-  if(isSaving)return; // 自分が書き込み中は無視
+onValue(dbRef,(snapshot)=>{
+  if(isSaving)return;
   const val=snapshot.val();
   if(val&&val.data){
     data=val.data; open=val.open||{}; members=val.members||[...DEFAULT_MEMBERS];
+    appTitle=val.appTitle||"旅行の持ち物リスト";
   } else {
-    // 初回：デフォルトデータを書き込む
-    initDefault();
-    save();
+    initDefault(); save();
   }
   document.getElementById('loading-screen').classList.add('hidden');
   setSyncState('synced');
@@ -278,11 +289,10 @@ onValue(dbRef, (snapshot)=>{
 
 function initDefault(){
   data={};
-  Object.entries(DEFAULT).forEach(([cat,items])=>{
-    data[cat]=items.map(label=>({label,states:[0,0,0,0]}));
-  });
+  Object.entries(DEFAULT).forEach(([cat,items])=>{data[cat]=items.map(label=>({label,states:[0,0,0,0]}));});
   open=Object.fromEntries(Object.keys(DEFAULT).map(k=>[k,true]));
   members=[...DEFAULT_MEMBERS];
+  appTitle="旅行の持ち物リスト";
 }
 
 function cats(){return Object.keys(data);}
@@ -290,15 +300,129 @@ function allItems(){return Object.values(data).flat();}
 
 function memberProgress(mi){
   const items=activeTab==="すべて"?allItems():(data[activeTab]||[]);
-  const relevant=items.filter(item=>item.states[mi]!==2);
-  return{done:relevant.filter(item=>item.states[mi]===1).length,total:relevant.length};
+  const rel=items.filter(i=>i.states[mi]!==2);
+  return{done:rel.filter(i=>i.states[mi]===1).length,total:rel.length};
 }
+
+// ── Title ──
+window.openTitleModal=function(){
+  document.getElementById('title-modal-input').value=appTitle;
+  document.getElementById('title-modal').classList.add('visible');
+  setTimeout(()=>document.getElementById('title-modal-input').focus(),80);
+};
+window.saveTitleModal=function(){
+  const v=document.getElementById('title-modal-input').value.trim();
+  if(!v)return;
+  appTitle=v;
+  document.getElementById('title-modal').classList.remove('visible');
+  save(); renderTitle();
+  showToast('タイトルを変更しました');
+};
+document.getElementById('title-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveTitleModal();});
+
+function renderTitle(){
+  document.getElementById('page-title').textContent=appTitle;
+  // split last char group as accent — last 3 chars
+  const t=appTitle;
+  const split=Math.max(0,t.length-3);
+  const main=t.slice(0,split)||t;
+  const accent=split>0?t.slice(split):'';
+  document.getElementById('app-title-display').innerHTML=main+(accent?`<span>${accent}</span>`:'');
+}
+
+// ── Members ──
+window.openMembersModal=function(){
+  document.getElementById('modal-member-inputs').innerHTML=members.map((name,mi)=>`
+    <div class="modal-member-row">
+      <div class="modal-member-color" style="background:${M_COLORS[mi]};"></div>
+      <input class="modal-member-input" id="m-inp-${mi}" type="text" value="${name}" maxlength="8" />
+    </div>`).join('');
+  document.getElementById('members-modal').classList.add('visible');
+  setTimeout(()=>document.getElementById('m-inp-0').focus(),80);
+};
+window.saveMembersModal=function(){
+  members=members.map((_,mi)=>{const v=document.getElementById('m-inp-'+mi).value.trim();return v||members[mi];});
+  document.getElementById('members-modal').classList.remove('visible');
+  save(); render(); showToast('メンバー名を変更しました');
+};
+
+// ── Category ──
+window.openCatEditModal=function(cat,e){
+  e.stopPropagation();
+  catEditTarget=cat;
+  document.getElementById('cat-modal-sub').textContent='「'+cat+'」の新しい名前を入力';
+  const inp=document.getElementById('cat-modal-input');
+  inp.value=cat;
+  document.getElementById('cat-modal').classList.add('visible');
+  setTimeout(()=>inp.focus(),80);
+};
+window.saveCatModal=function(){
+  const val=document.getElementById('cat-modal-input').value.trim();
+  if(!val||!catEditTarget)return;
+  if(val===catEditTarget){document.getElementById('cat-modal').classList.remove('visible');return;}
+  if(data[val]){showToast('その名前はすでに使われています');return;}
+  const newData={};
+  Object.keys(data).forEach(k=>{newData[k===catEditTarget?val:k]=data[k];});
+  data=newData;
+  open[val]=open[catEditTarget]; delete open[catEditTarget];
+  if(activeTab===catEditTarget)activeTab=val;
+  catEditTarget=null;
+  document.getElementById('cat-modal').classList.remove('visible');
+  save(); render(); showToast('カテゴリ名を変更しました');
+};
+document.getElementById('cat-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveCatModal();});
+
+// ── Category move ──
+window.moveCat=function(cat,dir,e){
+  e.stopPropagation();
+  const keys=cats();
+  const idx=keys.indexOf(cat);
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=keys.length)return;
+  // swap
+  [keys[idx],keys[newIdx]]=[keys[newIdx],keys[idx]];
+  const newData={};
+  keys.forEach(k=>{newData[k]=data[k];});
+  data=newData;
+  save(); render();
+};
+
+// ── Item move ──
+window.moveItem=function(cat,idx,dir){
+  const items=data[cat];
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=items.length)return;
+  [items[idx],items[newIdx]]=[items[newIdx],items[idx]];
+  save(); renderSections();
+};
 
 window.cycleState=function(cat,idx,mi){
   const item=data[cat][idx];
   if(!Array.isArray(item.states)||item.states.length<4)item.states=[0,0,0,0];
   item.states[mi]=(item.states[mi]+1)%3;
-  save();renderSections();renderProgress();
+  save(); renderSections(); renderProgress();
+};
+
+window.toggleSection=function(cat){open[cat]=!open[cat];save();renderSections();};
+window.setTab=function(t){activeTab=t;render();};
+
+window.deleteItem=function(cat,idx){
+  if(!confirm('「'+data[cat][idx].label+'」を削除しますか？'))return;
+  data[cat].splice(idx,1);
+  if(data[cat].length===0)delete data[cat];
+  save(); render();
+};
+window.toggleEditRow=function(id){
+  const row=document.getElementById('edit-row-'+id);
+  if(!row)return;
+  row.classList.toggle('visible');
+  if(row.classList.contains('visible'))row.querySelector('input').focus();
+};
+window.saveEdit=function(cat,idx,id){
+  const val=document.getElementById('edit-input-'+id).value.trim();
+  if(!val)return;
+  data[cat][idx].label=val;
+  save(); render();
 };
 
 function renderProgress(){
@@ -312,7 +436,7 @@ function renderProgress(){
     </div>`;
   }).join('');
   const items=activeTab==="すべて"?allItems():(data[activeTab]||[]);
-  const allDone=items.length>0&&members.every((_,mi)=>items.every(item=>item.states[mi]===1||item.states[mi]===2));
+  const allDone=items.length>0&&members.every((_,mi)=>items.every(i=>i.states[mi]===1||i.states[mi]===2));
   document.getElementById('done-banner').innerHTML=allDone?'<div class="done-banner"><div class="emoji">✈️</div><p>全員の準備完了！いってらっしゃい</p></div>':'';
 }
 
@@ -323,88 +447,23 @@ function renderTabs(){
   document.getElementById('new-cat').innerHTML=cats().map(c=>`<option value="${c}">${c}</option>`).join('');
 }
 
-window.setTab=function(t){activeTab=t;render();};
-window.toggleSection=function(cat){open[cat]=!open[cat];save();renderSections();};
-
-window.deleteItem=function(cat,idx){
-  if(!confirm('「'+data[cat][idx].label+'」を削除しますか？'))return;
-  data[cat].splice(idx,1);
-  if(data[cat].length===0)delete data[cat];
-  save();render();
-};
-window.toggleEditRow=function(id){
-  const row=document.getElementById('edit-row-'+id);
-  if(!row)return;
-  row.classList.toggle('visible');
-  if(row.classList.contains('visible'))row.querySelector('input').focus();
-};
-window.saveEdit=function(cat,idx,id){
-  const val=document.getElementById('edit-input-'+id).value.trim();
-  if(!val)return;
-  data[cat][idx].label=val;
-  save();render();
-};
-
-window.openCatEditModal=function(cat,e){
-  e.stopPropagation();
-  catEditTarget=cat;
-  document.getElementById('cat-modal-sub').textContent='「'+cat+'」の新しい名前を入力';
-  const inp=document.getElementById('cat-modal-input');
-  inp.value=cat;
-  document.getElementById('cat-modal').classList.add('visible');
-  setTimeout(()=>inp.focus(),80);
-};
-window.closeCatModal=function(e){
-  if(e.target===document.getElementById('cat-modal'))document.getElementById('cat-modal').classList.remove('visible');
-};
-window.saveCatModal=function(){
-  const val=document.getElementById('cat-modal-input').value.trim();
-  if(!val||!catEditTarget)return;
-  if(val===catEditTarget){document.getElementById('cat-modal').classList.remove('visible');return;}
-  if(data[val]){showToast('その名前はすでに使われています');return;}
-  const newData={};
-  Object.keys(data).forEach(k=>{newData[k===catEditTarget?val:k]=data[k];});
-  data=newData;
-  open[val]=open[catEditTarget];delete open[catEditTarget];
-  if(activeTab===catEditTarget)activeTab=val;
-  catEditTarget=null;
-  document.getElementById('cat-modal').classList.remove('visible');
-  save();render();
-  showToast('カテゴリ名を変更しました');
-};
-document.getElementById('cat-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveCatModal();});
-
-window.openMembersModal=function(){
-  document.getElementById('modal-member-inputs').innerHTML=members.map((name,mi)=>`
-    <div class="modal-member-row">
-      <div class="modal-member-color" style="background:${M_COLORS[mi]};"></div>
-      <input class="modal-member-input" id="m-inp-${mi}" type="text" value="${name}" maxlength="8" />
-    </div>`).join('');
-  document.getElementById('members-modal').classList.add('visible');
-  setTimeout(()=>document.getElementById('m-inp-0').focus(),80);
-};
-window.closeMembersModal=function(e){
-  if(e.target===document.getElementById('members-modal'))document.getElementById('members-modal').classList.remove('visible');
-};
-window.saveMembersModal=function(){
-  members=members.map((_,mi)=>{const v=document.getElementById('m-inp-'+mi).value.trim();return v||members[mi];});
-  document.getElementById('members-modal').classList.remove('visible');
-  save();render();
-  showToast('メンバー名を変更しました');
-};
-
 function renderSections(){
-  const showCats=activeTab==="すべて"?cats():cats().filter(c=>c===activeTab);
+  const allCats=cats();
+  const showCats=activeTab==="すべて"?allCats:allCats.filter(c=>c===activeTab);
   document.getElementById('sections').innerHTML=showCats.map(cat=>{
     const items=data[cat]||[];
-    const secDone=items.length>0&&members.every((_,mi)=>items.every(item=>item.states[mi]===1||item.states[mi]===2));
+    const secDone=items.length>0&&members.every((_,mi)=>items.every(i=>i.states[mi]===1||i.states[mi]===2));
     const isOpen=open[cat]!==false;
     const sc=cat.replace(/'/g,"&#39;");
+    const catIdx=allCats.indexOf(cat);
+    const isFirst=catIdx===0, isLast=catIdx===allCats.length-1;
     return`<div class="section">
   <div class="section-head">
     <span class="section-icon">${ICONS[cat]||'📦'}</span>
     <span class="section-name" onclick="toggleSection('${sc}')">${cat}</span>
-    <button class="cat-edit-btn" onclick="openCatEditModal('${sc}',event)">✏️</button>
+    <button class="cat-edit-btn" onclick="openCatEditModal('${sc}',event)" title="カテゴリ名を編集">✏️</button>
+    <button class="cat-move-btn" onclick="moveCat('${sc}',-1,event)" title="上へ" ${isFirst?'disabled':''}>▲</button>
+    <button class="cat-move-btn" onclick="moveCat('${sc}',1,event)" title="下へ" ${isLast?'disabled':''}>▼</button>
     <span class="section-badge ${secDone?'done':''}">${items.length}点</span>
     <span class="chevron ${isOpen?'open':''}" onclick="toggleSection('${sc}')">▼</span>
   </div>
@@ -415,8 +474,13 @@ function renderSections(){
   <div class="items">${items.map((item,idx)=>{
     const id=cat+'_'+idx;
     const sl=item.label.replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+    const isFirstItem=idx===0, isLastItem=idx===items.length-1;
     return`<div class="item-row">
   <div class="item-main">
+    <div class="item-move-col">
+      <button class="item-move-btn" onclick="moveItem('${sc}',${idx},-1)" title="上へ" ${isFirstItem?'disabled':''}>▲</button>
+      <button class="item-move-btn" onclick="moveItem('${sc}',${idx},1)" title="下へ" ${isLastItem?'disabled':''}>▼</button>
+    </div>
     <span class="item-text">${item.label}</span>
     <button class="item-edit-btn" onclick="toggleEditRow('${id}')">✏️</button>
     <button class="item-del-btn" onclick="deleteItem('${sc}',${idx})">×</button>
@@ -434,7 +498,7 @@ function renderSections(){
   renderProgress();
 }
 
-function render(){renderTabs();renderSections();}
+function render(){renderTitle();renderTabs();renderSections();}
 
 window.addItem=function(){
   const input=document.getElementById('new-item');
@@ -445,27 +509,25 @@ window.addItem=function(){
   data[cat].push({label,states:[0,0,0,0]});
   if(activeTab!=="すべて"&&activeTab!==cat)activeTab=cat;
   input.value='';
-  save();render();
-  showToast('「'+label+'」を追加しました');
+  save(); render(); showToast('「'+label+'」を追加しました');
 };
 
 window.resetAll=function(){
   if(!confirm('全員のチェックをリセットしますか？'))return;
   cats().forEach(cat=>{(data[cat]||[]).forEach(item=>{item.states=[0,0,0,0];});});
-  save();render();
-  showToast('チェックをリセットしました');
+  save(); render(); showToast('チェックをリセットしました');
 };
 
 function showToast(msg){
   const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
+  t.textContent=msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),2200);
 }
 window.showToast=showToast;
 
 document.getElementById('new-item').addEventListener('keydown',e=>{if(e.key==='Enter')window.addItem();});
 
-// PWA Manifest
+// PWA
 function makeIcon(size){
   const c=document.createElement('canvas');c.width=c.height=size;
   const ctx=c.getContext('2d');
@@ -478,9 +540,8 @@ function makeIcon(size){
     .forEach(([x1,y1,x2,y2])=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();});
   return c.toDataURL('image/png');
 }
-const manifest={name:"旅行の持ち物リスト",short_name:"旅行リスト",start_url:"./travel-checklist.html",display:"standalone",background_color:"#18181b",theme_color:"#18181b",lang:"ja",icons:[{src:makeIcon(192),sizes:"192x192",type:"image/png"},{src:makeIcon(512),sizes:"512x512",type:"image/png"}]};
+const manifest={name:"旅行の持ち物リスト",short_name:"旅行リスト",start_url:"./",display:"standalone",background_color:"#18181b",theme_color:"#18181b",lang:"ja",icons:[{src:makeIcon(192),sizes:"192x192",type:"image/png"},{src:makeIcon(512),sizes:"512x512",type:"image/png"}]};
 document.getElementById('manifest-link').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));
-
 </script>
 </body>
 </html>

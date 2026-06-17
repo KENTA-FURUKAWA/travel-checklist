@@ -33,11 +33,11 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 
 .progress-rows{display:flex;flex-direction:column;gap:5px;}
 .progress-row{display:flex;align-items:center;gap:8px;}
-.prog-name{font-size:11px;color:var(--text2);width:30px;flex-shrink:0;text-align:right;cursor:pointer;border-bottom:0.5px dashed var(--text3);}
+.prog-name{font-size:11px;color:var(--text2);width:46px;flex-shrink:0;text-align:right;cursor:pointer;border-bottom:0.5px dashed var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .prog-name:hover{color:var(--text);}
 .prog-bar{flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;}
 .prog-fill{height:100%;border-radius:2px;transition:width 0.4s ease;}
-.prog-label{font-size:11px;color:var(--text3);width:36px;flex-shrink:0;text-align:right;}
+.prog-label{font-size:11px;color:var(--text3);width:30px;flex-shrink:0;text-align:right;}
 .m0-color{background:#60a5fa;}.m1-color{background:#f472b6;}.m2-color{background:#34d399;}.m3-color{background:#fb923c;}
 
 /* Tabs — larger */
@@ -55,8 +55,8 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .section-name{flex:1;font-size:14px;font-weight:500;cursor:pointer;}
 .section-badge{font-size:11px;color:var(--text3);}
 .section-badge.done{color:var(--accent);}
-.chevron{font-size:11px;color:var(--text3);transition:transform 0.2s;cursor:pointer;}
-.chevron.open{transform:rotate(180deg);}
+.chevron{font-size:16px;font-weight:400;color:var(--text2);cursor:pointer;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border:0.5px solid var(--border2);border-radius:50%;flex-shrink:0;transition:all 0.15s;}
+.chevron:hover{background:var(--bg3);}
 .cat-edit-btn{font-size:13px;color:var(--text3);padding:3px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
 .cat-edit-btn:active{background:var(--bg3);}
 /* Category move buttons */
@@ -255,7 +255,7 @@ const ICONS={"衣類":"👕","洗面・衛生":"🪥","電子機器":"📱","書
 const M_COLORS=["#60a5fa","#f472b6","#34d399","#fb923c"];
 const DEFAULT_MEMBERS=["父","母","息子","娘"];
 
-let data={}, open={}, activeTab="すべて", members=[...DEFAULT_MEMBERS];
+let data={}, open={}, catOrder=[], activeTab="すべて", members=[...DEFAULT_MEMBERS];
 let appTitle="旅行の持ち物リスト";
 let catEditTarget=null;
 let isSaving=false, saveTimer=null;
@@ -267,7 +267,7 @@ function save(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     isSaving=true;
-    set(dbRef,{data,open,members,appTitle})
+    set(dbRef,{data,open,catOrder,members,appTitle})
       .then(()=>{setSyncState('synced');isSaving=false;})
       .catch(e=>{console.error(e);setSyncState('error');isSaving=false;showToast('⚠️ 同期に失敗しました');});
   },600);
@@ -279,6 +279,11 @@ onValue(dbRef,(snapshot)=>{
   if(val&&val.data){
     data=val.data; open=val.open||{}; members=val.members||[...DEFAULT_MEMBERS];
     appTitle=val.appTitle||"旅行の持ち物リスト";
+    // catOrderを復元。Firebaseはオブジェクトキー順を保証しないため別配列で管理
+    const savedOrder=Array.isArray(val.catOrder)?val.catOrder:[];
+    const dataKeys=Object.keys(data);
+    // savedOrderにあるキーのうちdataに実在するものを先に並べ、残りを後ろに追加
+    catOrder=[...savedOrder.filter(k=>dataKeys.includes(k)), ...dataKeys.filter(k=>!savedOrder.includes(k))];
   } else {
     initDefault(); save();
   }
@@ -291,12 +296,13 @@ function initDefault(){
   data={};
   Object.entries(DEFAULT).forEach(([cat,items])=>{data[cat]=items.map(label=>({label,states:[0,0,0,0]}));});
   open=Object.fromEntries(Object.keys(DEFAULT).map(k=>[k,true]));
+  catOrder=Object.keys(DEFAULT);
   members=[...DEFAULT_MEMBERS];
   appTitle="旅行の持ち物リスト";
 }
 
-function cats(){return Object.keys(data);}
-function allItems(){return Object.values(data).flat();}
+function cats(){return catOrder.filter(k=>data[k]!==undefined);}
+function allItems(){return cats().flatMap(k=>data[k]);}
 
 function memberProgress(mi){
   const items=activeTab==="すべて"?allItems():(data[activeTab]||[]);
@@ -322,12 +328,7 @@ document.getElementById('title-modal-input').addEventListener('keydown',e=>{if(e
 
 function renderTitle(){
   document.getElementById('page-title').textContent=appTitle;
-  // split last char group as accent — last 3 chars
-  const t=appTitle;
-  const split=Math.max(0,t.length-3);
-  const main=t.slice(0,split)||t;
-  const accent=split>0?t.slice(split):'';
-  document.getElementById('app-title-display').innerHTML=main+(accent?`<span>${accent}</span>`:'');
+  document.getElementById('app-title-display').innerHTML=`<span>${appTitle}</span>`;
 }
 
 // ── Members ──
@@ -364,6 +365,7 @@ window.saveCatModal=function(){
   const newData={};
   Object.keys(data).forEach(k=>{newData[k===catEditTarget?val:k]=data[k];});
   data=newData;
+  catOrder=catOrder.map(k=>k===catEditTarget?val:k);
   open[val]=open[catEditTarget]; delete open[catEditTarget];
   if(activeTab===catEditTarget)activeTab=val;
   catEditTarget=null;
@@ -375,15 +377,10 @@ document.getElementById('cat-modal-input').addEventListener('keydown',e=>{if(e.k
 // ── Category move ──
 window.moveCat=function(cat,dir,e){
   e.stopPropagation();
-  const keys=cats();
-  const idx=keys.indexOf(cat);
+  const idx=catOrder.indexOf(cat);
   const newIdx=idx+dir;
-  if(newIdx<0||newIdx>=keys.length)return;
-  // swap
-  [keys[idx],keys[newIdx]]=[keys[newIdx],keys[idx]];
-  const newData={};
-  keys.forEach(k=>{newData[k]=data[k];});
-  data=newData;
+  if(newIdx<0||newIdx>=catOrder.length)return;
+  [catOrder[idx],catOrder[newIdx]]=[catOrder[newIdx],catOrder[idx]];
   save(); render();
 };
 
@@ -409,7 +406,7 @@ window.setTab=function(t){activeTab=t;render();};
 window.deleteItem=function(cat,idx){
   if(!confirm('「'+data[cat][idx].label+'」を削除しますか？'))return;
   data[cat].splice(idx,1);
-  if(data[cat].length===0)delete data[cat];
+  if(data[cat].length===0){delete data[cat];catOrder=catOrder.filter(k=>k!==cat);}
   save(); render();
 };
 window.toggleEditRow=function(id){
@@ -465,7 +462,7 @@ function renderSections(){
     <button class="cat-move-btn" onclick="moveCat('${sc}',-1,event)" title="上へ" ${isFirst?'disabled':''}>▲</button>
     <button class="cat-move-btn" onclick="moveCat('${sc}',1,event)" title="下へ" ${isLast?'disabled':''}>▼</button>
     <span class="section-badge ${secDone?'done':''}">${items.length}点</span>
-    <span class="chevron ${isOpen?'open':''}" onclick="toggleSection('${sc}')">▼</span>
+    <span class="chevron" onclick="toggleSection('${sc}')" title="${isOpen?'折り畳む':'展開する'}">${isOpen?'−':'+'}</span>
   </div>
   ${isOpen?`<div class="col-header">
     <span class="col-header-label">アイテム</span>
@@ -505,7 +502,7 @@ window.addItem=function(){
   const cat=document.getElementById('new-cat').value;
   const label=input.value.trim();
   if(!label){input.focus();return;}
-  if(!data[cat]){data[cat]=[];open[cat]=true;}
+  if(!data[cat]){data[cat]=[];open[cat]=true;catOrder.push(cat);}
   data[cat].push({label,states:[0,0,0,0]});
   if(activeTab!=="すべて"&&activeTab!==cat)activeTab=cat;
   input.value='';

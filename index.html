@@ -112,6 +112,12 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .mcb.m0[data-state="1"]{background:#60a5fa;}.mcb.m1[data-state="1"]{background:#f472b6;}
 .mcb.m2[data-state="1"]{background:#34d399;}.mcb.m3[data-state="1"]{background:#fb923c;}
 
+/* 非該当ボタン（家族全員を一括で「不要」にする） */
+.na-btn{border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-size:12px;padding:5px 12px;border-radius:14px;cursor:pointer;white-space:nowrap;}
+.na-btn:active{transform:scale(0.94);}
+.na-btn.on{background:var(--bg3);color:var(--text);border-color:var(--text3);font-weight:600;}
+.item-row.na .item-text{opacity:0.45;}
+
 /* Add bar */
 .add-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:var(--bg);border-top:0.5px solid var(--border);z-index:20;}
 .add-inner{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px;}
@@ -370,7 +376,11 @@ function normTrip(t,fallbackName){
   Object.keys(src).forEach(k=>{
     const raw=src[k];
     const arr=Array.isArray(raw)?raw:(raw&&typeof raw==='object'?Object.values(raw):[]);
-    const items=arr.filter(it=>it&&typeof it==='object').map(it=>({label:String(it.label==null?'':it.label),states:normStates(it.states)}));
+    const items=arr.filter(it=>it&&typeof it==='object').map(it=>{
+      const o={label:String(it.label==null?'':it.label),states:normStates(it.states)};
+      if(it.prev)o.prev=normStates(it.prev);   // 非該当にする前の状態（戻す用）
+      return o;
+    });
     if(items.length)data[k]=items;
   });
   const keys=Object.keys(data);
@@ -524,7 +534,7 @@ window.saveTripAdd=function(){
   if(srcId&&trips[srcId]){
     trip=JSON.parse(JSON.stringify(trips[srcId]));
     trip.name=name;
-    Object.values(trip.data).forEach(items=>items.forEach(it=>{it.states=[0,0,0,0];}));
+    Object.values(trip.data).forEach(items=>items.forEach(it=>{it.states=[0,0,0,0];delete it.prev;}));
   } else {
     trip=blankTrip(name);
   }
@@ -624,6 +634,22 @@ window.moveItem=function(cat,idx,dir){
 window.cycleState=function(cat,idx,mi){
   const item=cur().data[cat][idx];
   item.states[mi]=(item.states[mi]+1)%3;
+  if(!isNA(item))delete item.prev;
+  save(); renderSections();
+};
+
+// 非該当：家族全員を一括で「不要」にする。もう一度押すと元の状態に戻す
+const isNA=item=>item.states.every(s=>s===2);
+window.toggleNA=function(cat,idx){
+  const item=cur().data[cat][idx];
+  if(isNA(item)){
+    const prev=(item.prev&&!item.prev.every(s=>s===2))?item.prev:[0,0,0,0];
+    item.states=[...prev];
+    delete item.prev;
+  } else {
+    item.prev=[...item.states];
+    item.states=[2,2,2,2];
+  }
   save(); renderSections();
 };
 
@@ -730,7 +756,8 @@ function renderSections(){
   <div class="items">${items.map((item,idx)=>{
     const id=cat+'_'+idx;
     const isFirstItem=idx===0, isLastItem=idx===items.length-1;
-    return`<div class="item-row">
+    const na=isNA(item);
+    return`<div class="item-row ${na?'na':''}">
   <div class="item-main">
     <div class="item-move-col">
       <button class="item-move-btn" onclick="moveItem('${sc}',${idx},-1)" title="上へ" ${isFirstItem?'disabled':''}>▲</button>
@@ -745,7 +772,7 @@ function renderSections(){
     <button class="item-save-btn" onclick="saveEdit('${sc}',${idx},'${esc(id)}')">保存</button>
   </div>
   <div class="item-members">
-    <div class="item-members-label"></div>
+    <div class="item-members-label"><button class="na-btn ${na?'on':''}" onclick="toggleNA('${sc}',${idx})" title="家族全員を非該当にする／もう一度押すと該当に戻す">${na?'✓ ':''}非該当</button></div>
     ${members.map((_,mi)=>{const s=item.states[mi]||0;return`<div class="member-cb-wrap"><div class="mcb m${mi}" data-state="${s}" onclick="cycleState('${sc}',${idx},${mi})">${s===1?'✓':s===2?'−':''}</div></div>`;}).join('')}
   </div>
 </div>`;}).join('')}</div>`:''}
@@ -781,7 +808,7 @@ window.addItem=function(){
 window.resetAll=function(){
   const t=cur();
   if(!confirm('「'+t.name+'」の全員のチェックをリセットしますか？'))return;
-  Object.values(t.data).forEach(items=>items.forEach(item=>{item.states=[0,0,0,0];}));
+  Object.values(t.data).forEach(items=>items.forEach(item=>{item.states=[0,0,0,0];delete item.prev;}));
   save(); render(); showToast('チェックをリセットしました');
 };
 

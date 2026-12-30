@@ -13,10 +13,10 @@
 :root{--bg:#18181b;--bg2:#27272a;--bg3:#3f3f46;--text:#fafafa;--text2:#a1a1aa;--text3:#71717a;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.16);--accent:#4ade80;--accent-dim:rgba(74,222,128,0.12);--radius:12px;--radius-sm:8px;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;min-height:100%;}
-.app{max-width:520px;margin:0 auto;padding:0 0 90px;}
+.app{max-width:520px;margin:0 auto;padding:0 0 130px;}
 
 .header{padding:48px 16px 12px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:0.5px solid var(--border);}
-.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
 .app-title-wrap{display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:0;}
 .app-title{font-size:20px;font-weight:700;letter-spacing:-0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .app-title span{color:var(--accent);}
@@ -31,6 +31,18 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .sync-dot.error{background:#f87171;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
 
+/* Trip tabs (旅行ごとのリスト) */
+.trip-tabs-wrap{overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px;}
+.trip-tabs-wrap::-webkit-scrollbar{display:none;}
+.trip-tabs{display:flex;align-items:stretch;gap:2px;white-space:nowrap;border-bottom:0.5px solid var(--border);min-width:min-content;}
+.trip-tab{display:flex;align-items:center;gap:2px;padding:8px 10px 7px;border-bottom:2px solid transparent;margin-bottom:-0.5px;color:var(--text2);font-size:15px;font-weight:600;cursor:pointer;flex-shrink:0;}
+.trip-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.trip-name{max-width:9em;overflow:hidden;text-overflow:ellipsis;}
+.trip-act{border:none;background:none;font-size:13px;line-height:1;padding:4px 4px;color:var(--text3);cursor:pointer;border-radius:4px;}
+.trip-act:active{background:var(--bg3);}
+.trip-add{align-self:center;flex-shrink:0;margin-left:6px;padding:5px 12px;border:0.5px dashed var(--border2);border-radius:16px;background:none;color:var(--text2);font-size:13px;cursor:pointer;}
+.trip-add:active{background:var(--bg3);}
+
 .progress-rows{display:flex;flex-direction:column;gap:5px;}
 .progress-row{display:flex;align-items:center;gap:8px;}
 .prog-name{font-size:11px;color:var(--text2);width:46px;flex-shrink:0;text-align:right;cursor:pointer;border-bottom:0.5px dashed var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -40,7 +52,7 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .prog-label{font-size:11px;color:var(--text3);width:30px;flex-shrink:0;text-align:right;}
 .m0-color{background:#60a5fa;}.m1-color{background:#f472b6;}.m2-color{background:#34d399;}.m3-color{background:#fb923c;}
 
-/* Tabs — larger */
+/* Category tabs */
 .tabs-wrap{padding:12px 16px 0;overflow-x:auto;scrollbar-width:none;}
 .tabs-wrap::-webkit-scrollbar{display:none;}
 .tabs{display:flex;gap:8px;white-space:nowrap;}
@@ -59,10 +71,13 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .chevron:hover{background:var(--bg3);}
 .cat-edit-btn{font-size:13px;color:var(--text3);padding:3px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;}
 .cat-edit-btn:active{background:var(--bg3);}
-/* Category move buttons */
 .cat-move-btn{font-size:13px;color:var(--text3);padding:2px 4px;cursor:pointer;border:none;background:none;border-radius:4px;flex-shrink:0;line-height:1;}
 .cat-move-btn:active{background:var(--bg3);}
 .cat-move-btn:disabled{opacity:0.2;cursor:default;}
+
+.empty-card{border:0.5px dashed var(--border2);border-radius:var(--radius);padding:28px 20px;text-align:center;color:var(--text2);font-size:14px;line-height:1.7;}
+.empty-card .big{font-size:30px;margin-bottom:8px;}
+.empty-card b{color:var(--text);}
 
 .col-header{display:flex;align-items:center;border-top:0.5px solid var(--border);padding:6px 14px;background:var(--bg3);}
 .col-header-label{flex:1;font-size:11px;color:var(--text3);}
@@ -73,7 +88,6 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .item-row{border-bottom:0.5px solid var(--border);}
 .item-row:last-child{border-bottom:none;}
 .item-main{display:flex;align-items:center;gap:4px;padding:10px 14px 4px;}
-/* Item move buttons */
 .item-move-col{display:flex;flex-direction:column;gap:1px;flex-shrink:0;}
 .item-move-btn{font-size:11px;color:var(--text3);padding:1px 4px;cursor:pointer;border:none;background:none;border-radius:3px;line-height:1.2;}
 .item-move-btn:active{background:var(--bg3);}
@@ -98,12 +112,14 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .mcb.m0[data-state="1"]{background:#60a5fa;}.mcb.m1[data-state="1"]{background:#f472b6;}
 .mcb.m2[data-state="1"]{background:#34d399;}.mcb.m3[data-state="1"]{background:#fb923c;}
 
+/* Add bar */
 .add-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px;background:var(--bg);border-top:0.5px solid var(--border);z-index:20;}
-.add-inner{max-width:520px;margin:0 auto;display:flex;gap:6px;}
-.add-input{flex:1;padding:10px 12px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:14px;}
+.add-inner{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:6px;}
+.add-row{display:flex;gap:6px;}
+.add-input{flex:1;min-width:0;padding:10px 12px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:14px;}
 .add-input:focus{outline:none;border-color:var(--accent);}
 .add-input::placeholder{color:var(--text3);}
-.add-select{padding:10px 6px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text2);font-size:12px;max-width:80px;}
+.add-select{padding:10px 6px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text2);font-size:12px;max-width:104px;}
 .add-btn{padding:10px 14px;background:var(--accent);border:none;border-radius:var(--radius-sm);color:#000;font-size:20px;font-weight:700;cursor:pointer;}
 .add-btn:active{opacity:0.8;}
 
@@ -114,15 +130,15 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .done-banner .emoji{font-size:32px;margin-bottom:6px;}
 .done-banner p{color:var(--accent);font-size:14px;font-weight:500;}
 
-.loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:300;}
+.loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:300;padding:24px;text-align:center;}
 .loading-screen.hidden{display:none;}
 .loading-spinner{width:32px;height:32px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.loading-text{font-size:14px;color:var(--text2);}
+.loading-text{font-size:14px;color:var(--text2);line-height:1.6;}
 
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;align-items:center;justify-content:center;padding:20px;}
 .modal-overlay.visible{display:flex;}
-.modal{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);padding:24px 20px;width:100%;max-width:380px;}
+.modal{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);padding:24px 20px;width:100%;max-width:380px;max-height:90vh;overflow-y:auto;}
 .modal-title{font-size:16px;font-weight:600;margin-bottom:6px;}
 .modal-sub{font-size:12px;color:var(--text3);margin-bottom:16px;}
 .modal-members{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
@@ -134,9 +150,18 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 .modal-cancel{padding:8px 16px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);font-size:14px;cursor:pointer;}
 .modal-save{padding:8px 20px;border:none;border-radius:var(--radius-sm);background:var(--accent);color:#000;font-size:14px;font-weight:600;cursor:pointer;}
 
+/* Trip add modal: source picker */
+.src-label{font-size:12px;color:var(--text3);margin:16px 0 8px;}
+.src-list{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow-y:auto;margin-bottom:20px;}
+.src-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;line-height:1.4;}
+.src-opt input{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;margin-top:2px;}
+.src-opt small{display:block;color:var(--text3);font-size:11px;margin-top:2px;}
+.src-opt:has(input:checked){border-color:var(--accent);background:var(--accent-dim);}
+
 @media(prefers-color-scheme:light){
   :root{--bg:#f4f4f5;--bg2:#ffffff;--bg3:#e4e4e7;--text:#18181b;--text2:#52525b;--text3:#a1a1aa;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--accent:#16a34a;--accent-dim:rgba(22,163,74,0.08);}
   .add-btn{color:#fff;}.item-save-btn{color:#fff;}.modal-save{color:#fff;}
+  .tab.active{color:#fff;}
   .mcb.m0[data-state="1"]{background:#3b82f6;}.mcb.m1[data-state="1"]{background:#ec4899;}
   .mcb.m2[data-state="1"]{background:#10b981;}.mcb.m3[data-state="1"]{background:#f97316;}
 }
@@ -145,23 +170,24 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 <body>
 
 <div class="loading-screen" id="loading-screen">
-  <div class="loading-spinner"></div>
-  <div class="loading-text">データを読み込み中...</div>
+  <div class="loading-spinner" id="loading-spinner"></div>
+  <div class="loading-text" id="loading-text">データを読み込み中...</div>
 </div>
 
 <div class="app">
   <div class="header">
     <div class="header-top">
       <div class="app-title-wrap" onclick="openTitleModal()" title="タイトルを編集">
-        <div class="app-title" id="app-title-display">旅行の持ち物<span>リスト</span></div>
+        <div class="app-title" id="app-title-display"><span>旅行の持ち物リスト</span></div>
         <span class="title-edit-icon">✏️</span>
       </div>
       <div class="header-btns">
         <div class="sync-dot" id="sync-dot" title="同期状態"></div>
         <button class="icon-btn" onclick="openMembersModal()" title="メンバー名を編集">👥</button>
-        <button class="icon-btn" onclick="resetAll()" title="リセット">↺</button>
+        <button class="icon-btn" onclick="resetAll()" title="このリストのチェックをリセット">↺</button>
       </div>
     </div>
+    <div class="trip-tabs-wrap"><div class="trip-tabs" id="trip-tabs"></div></div>
     <div class="progress-rows" id="progress-rows"></div>
   </div>
   <div class="tabs-wrap"><div class="tabs" id="tabs"></div></div>
@@ -171,9 +197,12 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 
 <div class="add-bar">
   <div class="add-inner">
-    <input class="add-input" id="new-item" type="text" placeholder="アイテムを追加..." />
-    <select class="add-select" id="new-cat"></select>
-    <button class="add-btn" onclick="addItem()">+</button>
+    <input class="add-input" id="new-cat-name" type="text" placeholder="新しいカテゴリ名（例：衣類）" maxlength="12" style="display:none" />
+    <div class="add-row">
+      <input class="add-input" id="new-item" type="text" placeholder="アイテムを追加..." />
+      <select class="add-select" id="new-cat" onchange="onCatSelectChange()"></select>
+      <button class="add-btn" onclick="addItem()">+</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -199,7 +228,7 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
 <div class="modal-overlay" id="members-modal" onclick="if(event.target===this)this.classList.remove('visible')">
   <div class="modal">
     <div class="modal-title">👥 メンバー名を変更</div>
-    <div class="modal-sub">名前をタップして編集できます</div>
+    <div class="modal-sub">名前をタップして編集できます（すべてのリストで共通です）</div>
     <div class="modal-members" id="modal-member-inputs"></div>
     <div class="modal-actions">
       <button class="modal-cancel" onclick="document.getElementById('members-modal').classList.remove('visible')">キャンセル</button>
@@ -215,7 +244,7 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
     <div class="modal-sub" id="cat-modal-sub"></div>
     <div class="modal-members">
       <div class="modal-member-row">
-        <input class="modal-member-input" id="cat-modal-input" type="text" />
+        <input class="modal-member-input" id="cat-modal-input" type="text" maxlength="12" />
       </div>
     </div>
     <div class="modal-actions">
@@ -225,9 +254,41 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,'Hira
   </div>
 </div>
 
+<!-- Trip add modal -->
+<div class="modal-overlay" id="trip-add-modal" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="modal">
+    <div class="modal-title">＋ 新しいリストを追加</div>
+    <div class="modal-sub">旅行名を入力し、元になるリストを選んでください</div>
+    <input class="modal-member-input" id="trip-add-name" type="text" maxlength="20" placeholder="例：2027春 北海道" style="width:100%" />
+    <div class="src-label">元になるリスト</div>
+    <div class="src-list" id="trip-add-sources"></div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="document.getElementById('trip-add-modal').classList.remove('visible')">キャンセル</button>
+      <button class="modal-save" onclick="saveTripAdd()">追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trip rename modal -->
+<div class="modal-overlay" id="trip-rename-modal" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="modal">
+    <div class="modal-title">✏️ リスト名を変更</div>
+    <div class="modal-sub">旅行名を入力してください</div>
+    <div class="modal-members">
+      <div class="modal-member-row">
+        <input class="modal-member-input" id="trip-rename-input" type="text" maxlength="20" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="document.getElementById('trip-rename-modal').classList.remove('visible')">キャンセル</button>
+      <button class="modal-save" onclick="saveTripRename()">保存</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+import { getDatabase, ref, update, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCfoCqxUQM_vcNpy2MnJ-xTaeqO2XsmqYQ",
@@ -254,139 +315,306 @@ const DEFAULT = {
 const ICONS={"衣類":"👕","洗面・衛生":"🪥","電子機器":"📱","書類・お金":"🪪","薬・救急":"💊","その他":"🎒"};
 const M_COLORS=["#60a5fa","#f472b6","#34d399","#fb923c"];
 const DEFAULT_MEMBERS=["父","母","息子","娘"];
+const DEFAULT_TITLE="旅行の持ち物リスト";
+const LS_ACTIVE='travel-checklist-active-trip';
+const NEW_CAT='__new__';
 
-let data={}, open={}, catOrder=[], activeTab="すべて", members=[...DEFAULT_MEMBERS];
-let appTitle="旅行の持ち物リスト";
-let catEditTarget=null;
-let isSaving=false, saveTimer=null;
+// ── State ──
+// trips: { [id]: { name, data:{cat:[{label,states[4]}]}, open:{cat:bool}, catOrder:[cat] } }
+let trips={}, tripOrder=[], activeTripId=null;
+let members=[...DEFAULT_MEMBERS], appTitle=DEFAULT_TITLE;
+let activeTab="すべて";     // カテゴリの絞り込みタブ（端末ごと・保存しない）
+let addSel=null;             // 追加バーで選択中のカテゴリ
+let catEditTarget=null, tripRenameTarget=null;
+let pending=false, isSaving=false, saveTimer=null, loaded=false;
 
-function setSyncState(s){document.getElementById('sync-dot').className='sync-dot '+s;}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Firebaseのキーに使えない文字・HTMLを壊す文字を置き換える（カテゴリ名用）
+const sanitizeName=s=>String(s).replace(/[.$#\[\]\/\\'"<>&]/g,'・').trim();
+const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+function cur(){return trips[activeTripId];}
+function cats(){const t=cur();return t.catOrder.filter(k=>t.data[k]!==undefined);}
+function allItems(){const t=cur();return cats().flatMap(k=>t.data[k]);}
+function countItems(t){return Object.values(t.data).reduce((a,v)=>a+v.length,0);}
+
+// ── Sync ──
+function setSyncState(s){$('sync-dot').className='sync-dot '+s;}
 
 function save(){
   setSyncState('syncing');
+  pending=true;
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
-    isSaving=true;
-    set(dbRef,{data,open,catOrder,members,appTitle})
-      .then(()=>{setSyncState('synced');isSaving=false;})
-      .catch(e=>{console.error(e);setSyncState('error');isSaving=false;showToast('⚠️ 同期に失敗しました');});
+    pending=false; isSaving=true;
+    // updateは指定した子ノードだけを書き換える（旧形式の data/open/catOrder はバックアップとして残る）
+    update(dbRef,{v:2,trips,tripOrder,members,appTitle})
+      .then(()=>setSyncState('synced'))
+      .catch(e=>{console.error(e);setSyncState('error');showToast('⚠️ 同期に失敗しました');})
+      .finally(()=>{isSaving=false;});
   },600);
 }
 
-onValue(dbRef,(snapshot)=>{
-  if(isSaving)return;
-  const val=snapshot.val();
-  if(val&&val.data){
-    data=val.data; open=val.open||{}; members=val.members||[...DEFAULT_MEMBERS];
-    appTitle=val.appTitle||"旅行の持ち物リスト";
-    // catOrderを復元。Firebaseはオブジェクトキー順を保証しないため別配列で管理
-    const savedOrder=Array.isArray(val.catOrder)?val.catOrder:[];
-    const dataKeys=Object.keys(data);
-    // savedOrderにあるキーのうちdataに実在するものを先に並べ、残りを後ろに追加
-    catOrder=[...savedOrder.filter(k=>dataKeys.includes(k)), ...dataKeys.filter(k=>!savedOrder.includes(k))];
-  } else {
-    initDefault(); save();
-  }
-  document.getElementById('loading-screen').classList.add('hidden');
-  setSyncState('synced');
-  render();
-});
+// ── Normalize data coming from Firebase (empty arrays/objects are dropped there) ──
+function normStates(x){
+  const a=Array.isArray(x)?x:(x&&typeof x==='object'?Object.values(x):[]);
+  return [0,1,2,3].map(i=>(a[i]===1||a[i]===2)?a[i]:0);
+}
+function normTrip(t,fallbackName){
+  t=t||{};
+  const src=(t.data&&typeof t.data==='object')?t.data:{};
+  const data={};
+  Object.keys(src).forEach(k=>{
+    const raw=src[k];
+    const arr=Array.isArray(raw)?raw:(raw&&typeof raw==='object'?Object.values(raw):[]);
+    const items=arr.filter(it=>it&&typeof it==='object').map(it=>({label:String(it.label==null?'':it.label),states:normStates(it.states)}));
+    if(items.length)data[k]=items;
+  });
+  const keys=Object.keys(data);
+  const saved=Array.isArray(t.catOrder)?t.catOrder:(t.catOrder&&typeof t.catOrder==='object'?Object.values(t.catOrder):[]);
+  const seen=new Set();
+  const catOrder=[...saved,...keys].filter(k=>keys.includes(k)&&!seen.has(k)&&seen.add(k));
+  const open={};
+  keys.forEach(k=>{open[k]=!(t.open&&t.open[k]===false);});
+  return{name:String(t.name||fallbackName||'旅行'),data,open,catOrder};
+}
+function normMembers(m){
+  const a=Array.isArray(m)?m:(m&&typeof m==='object'?Object.values(m):[]);
+  return [0,1,2,3].map(i=>String(a[i]||DEFAULT_MEMBERS[i]));
+}
+function defaultTrip(name){
+  const data={};
+  Object.entries(DEFAULT).forEach(([c,items])=>{data[c]=items.map(label=>({label,states:[0,0,0,0]}));});
+  return{name,data,open:Object.fromEntries(Object.keys(DEFAULT).map(k=>[k,true])),catOrder:Object.keys(DEFAULT)};
+}
+const blankTrip=name=>({name,data:{},open:{},catOrder:[]});
 
-function initDefault(){
-  data={};
-  Object.entries(DEFAULT).forEach(([cat,items])=>{data[cat]=items.map(label=>({label,states:[0,0,0,0]}));});
-  open=Object.fromEntries(Object.keys(DEFAULT).map(k=>[k,true]));
-  catOrder=Object.keys(DEFAULT);
-  members=[...DEFAULT_MEMBERS];
-  appTitle="旅行の持ち物リスト";
+function applyRemote(val){
+  let needSave=false;
+  if(val&&val.v===2&&val.trips&&typeof val.trips==='object'){
+    trips={};
+    Object.keys(val.trips).forEach(id=>{trips[id]=normTrip(val.trips[id]);});
+    const order=Array.isArray(val.tripOrder)?val.tripOrder:Object.values(val.tripOrder||{});
+    const seen=new Set();
+    tripOrder=[...order,...Object.keys(trips)].filter(id=>trips[id]&&!seen.has(id)&&seen.add(id));
+    members=normMembers(val.members);
+    appTitle=val.appTitle||DEFAULT_TITLE;
+  } else if(val&&val.data){
+    // 旧形式（1リストのみ）→ 最初のリストとして取り込む
+    const id=newId();
+    trips={[id]:normTrip({name:'旅行1',data:val.data,open:val.open,catOrder:val.catOrder})};
+    tripOrder=[id];
+    members=normMembers(val.members);
+    appTitle=val.appTitle||DEFAULT_TITLE;
+    needSave=true;
+  } else {
+    const id=newId();
+    trips={[id]:defaultTrip('旅行1')};
+    tripOrder=[id];
+    members=[...DEFAULT_MEMBERS];
+    appTitle=DEFAULT_TITLE;
+    needSave=true;
+  }
+  if(!tripOrder.length){
+    const id=newId();trips[id]=blankTrip('旅行1');tripOrder=[id];needSave=true;
+  }
+  if(!(activeTripId&&trips[activeTripId])){
+    const s=lsGet(LS_ACTIVE);
+    activeTripId=(s&&trips[s])?s:tripOrder[0];
+    activeTab="すべて";
+  }
+  return needSave;
 }
 
-function cats(){return catOrder.filter(k=>data[k]!==undefined);}
-function allItems(){return cats().flatMap(k=>data[k]);}
+onValue(dbRef,(snapshot)=>{
+  if(pending||isSaving)return;           // 自分の保存中は受信しない
+  const val=snapshot.val();
+  // 古い版のアプリがルートを上書きした場合は、手元の最新データで復元する
+  if(loaded&&!(val&&val.v===2)){save();return;}
+  const needSave=applyRemote(val);
+  loaded=true;
+  $('loading-screen').classList.add('hidden');
+  setSyncState('synced');
+  render();
+  if(needSave)save();
+},(err)=>{
+  console.error(err);
+  setSyncState('error');
+  if(!loaded){
+    $('loading-spinner').style.display='none';
+    $('loading-text').innerHTML='データベースに接続できません。<br>通信状況と、Firebaseのセキュリティルールを確認してください。';
+  }
+});
 
+// ── Progress ──
 function memberProgress(mi){
-  const items=activeTab==="すべて"?allItems():(data[activeTab]||[]);
+  const items=activeTab==="すべて"?allItems():(cur().data[activeTab]||[]);
   const rel=items.filter(i=>i.states[mi]!==2);
   return{done:rel.filter(i=>i.states[mi]===1).length,total:rel.length};
 }
 
 // ── Title ──
 window.openTitleModal=function(){
-  document.getElementById('title-modal-input').value=appTitle;
-  document.getElementById('title-modal').classList.add('visible');
-  setTimeout(()=>document.getElementById('title-modal-input').focus(),80);
+  $('title-modal-input').value=appTitle;
+  $('title-modal').classList.add('visible');
+  setTimeout(()=>$('title-modal-input').focus(),80);
 };
 window.saveTitleModal=function(){
-  const v=document.getElementById('title-modal-input').value.trim();
+  const v=$('title-modal-input').value.trim();
   if(!v)return;
   appTitle=v;
-  document.getElementById('title-modal').classList.remove('visible');
+  $('title-modal').classList.remove('visible');
   save(); renderTitle();
   showToast('タイトルを変更しました');
 };
-document.getElementById('title-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveTitleModal();});
+$('title-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveTitleModal();});
 
 function renderTitle(){
-  document.getElementById('page-title').textContent=appTitle;
-  document.getElementById('app-title-display').innerHTML=`<span>${appTitle}</span>`;
+  $('page-title').textContent=appTitle;
+  $('app-title-display').innerHTML=`<span>${esc(appTitle)}</span>`;
 }
 
 // ── Members ──
 window.openMembersModal=function(){
-  document.getElementById('modal-member-inputs').innerHTML=members.map((name,mi)=>`
+  $('modal-member-inputs').innerHTML=members.map((name,mi)=>`
     <div class="modal-member-row">
       <div class="modal-member-color" style="background:${M_COLORS[mi]};"></div>
-      <input class="modal-member-input" id="m-inp-${mi}" type="text" value="${name}" maxlength="8" />
+      <input class="modal-member-input" id="m-inp-${mi}" type="text" value="${esc(name)}" maxlength="8" />
     </div>`).join('');
-  document.getElementById('members-modal').classList.add('visible');
-  setTimeout(()=>document.getElementById('m-inp-0').focus(),80);
+  $('members-modal').classList.add('visible');
+  setTimeout(()=>$('m-inp-0').focus(),80);
 };
 window.saveMembersModal=function(){
-  members=members.map((_,mi)=>{const v=document.getElementById('m-inp-'+mi).value.trim();return v||members[mi];});
-  document.getElementById('members-modal').classList.remove('visible');
+  members=members.map((_,mi)=>{const v=$('m-inp-'+mi).value.trim();return v||members[mi];});
+  $('members-modal').classList.remove('visible');
   save(); render(); showToast('メンバー名を変更しました');
+};
+
+// ── Trips (旅行ごとのリスト) ──
+window.setTrip=function(id){
+  if(!trips[id]||id===activeTripId)return;
+  activeTripId=id; lsSet(LS_ACTIVE,id);
+  activeTab="すべて"; addSel=null;
+  render(); scrollActiveTripIntoView();
+};
+function scrollActiveTripIntoView(){
+  try{const el=document.querySelector('.trip-tab.active');if(el)el.scrollIntoView({inline:'nearest',block:'nearest'});}catch(e){}
+}
+
+window.openTripAdd=function(){
+  $('trip-add-name').value='';
+  $('trip-add-sources').innerHTML=
+    `<label class="src-opt"><input type="radio" name="trip-src" value="" checked><div>✨ 新規（空のリストから作る）<small>カテゴリもアイテムも1から自分で追加します</small></div></label>`+
+    tripOrder.map(id=>{
+      const t=trips[id];
+      return `<label class="src-opt"><input type="radio" name="trip-src" value="${id}"><div>📋 「${esc(t.name)}」をコピー<small>${countItems(t)}点のアイテムをそのままコピー（チェックは未チェックに戻します）</small></div></label>`;
+    }).join('');
+  $('trip-add-modal').classList.add('visible');
+  setTimeout(()=>$('trip-add-name').focus(),80);
+};
+window.saveTripAdd=function(){
+  const name=$('trip-add-name').value.trim();
+  if(!name){showToast('旅行名を入力してください');$('trip-add-name').focus();return;}
+  const checked=document.querySelector('input[name="trip-src"]:checked');
+  const srcId=checked?checked.value:'';
+  let trip;
+  if(srcId&&trips[srcId]){
+    trip=JSON.parse(JSON.stringify(trips[srcId]));
+    trip.name=name;
+    Object.values(trip.data).forEach(items=>items.forEach(it=>{it.states=[0,0,0,0];}));
+  } else {
+    trip=blankTrip(name);
+  }
+  const id=newId();
+  trips[id]=trip; tripOrder.push(id);
+  activeTripId=id; lsSet(LS_ACTIVE,id);
+  activeTab="すべて"; addSel=null;
+  $('trip-add-modal').classList.remove('visible');
+  save(); render(); scrollActiveTripIntoView();
+  showToast('「'+name+'」を追加しました');
+};
+$('trip-add-name').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveTripAdd();});
+
+window.openTripRename=function(id,e){
+  e.stopPropagation();
+  tripRenameTarget=id;
+  $('trip-rename-input').value=trips[id].name;
+  $('trip-rename-modal').classList.add('visible');
+  setTimeout(()=>$('trip-rename-input').focus(),80);
+};
+window.saveTripRename=function(){
+  const v=$('trip-rename-input').value.trim();
+  if(!v||!tripRenameTarget||!trips[tripRenameTarget])return;
+  trips[tripRenameTarget].name=v;
+  tripRenameTarget=null;
+  $('trip-rename-modal').classList.remove('visible');
+  save(); render(); showToast('リスト名を変更しました');
+};
+$('trip-rename-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveTripRename();});
+
+window.deleteTrip=function(id,e){
+  e.stopPropagation();
+  if(tripOrder.length<=1){showToast('最後のリストは削除できません');return;}
+  const t=trips[id];
+  if(!confirm('「'+t.name+'」を削除しますか？\nアイテムとチェック状態もすべて削除され、元に戻せません。'))return;
+  const idx=tripOrder.indexOf(id);
+  delete trips[id];
+  tripOrder=tripOrder.filter(x=>x!==id);
+  if(activeTripId===id){
+    activeTripId=tripOrder[Math.max(0,idx-1)];
+    lsSet(LS_ACTIVE,activeTripId);
+    activeTab="すべて"; addSel=null;
+  }
+  save(); render(); showToast('「'+t.name+'」を削除しました');
 };
 
 // ── Category ──
 window.openCatEditModal=function(cat,e){
   e.stopPropagation();
   catEditTarget=cat;
-  document.getElementById('cat-modal-sub').textContent='「'+cat+'」の新しい名前を入力';
-  const inp=document.getElementById('cat-modal-input');
+  $('cat-modal-sub').textContent='「'+cat+'」の新しい名前を入力';
+  const inp=$('cat-modal-input');
   inp.value=cat;
-  document.getElementById('cat-modal').classList.add('visible');
+  $('cat-modal').classList.add('visible');
   setTimeout(()=>inp.focus(),80);
 };
 window.saveCatModal=function(){
-  const val=document.getElementById('cat-modal-input').value.trim();
+  const t=cur();
+  const val=sanitizeName($('cat-modal-input').value);
   if(!val||!catEditTarget)return;
-  if(val===catEditTarget){document.getElementById('cat-modal').classList.remove('visible');return;}
-  if(data[val]){showToast('その名前はすでに使われています');return;}
+  if(val===catEditTarget){$('cat-modal').classList.remove('visible');return;}
+  if(t.data[val]){showToast('その名前はすでに使われています');return;}
   const newData={};
-  Object.keys(data).forEach(k=>{newData[k===catEditTarget?val:k]=data[k];});
-  data=newData;
-  catOrder=catOrder.map(k=>k===catEditTarget?val:k);
-  open[val]=open[catEditTarget]; delete open[catEditTarget];
+  Object.keys(t.data).forEach(k=>{newData[k===catEditTarget?val:k]=t.data[k];});
+  t.data=newData;
+  t.catOrder=t.catOrder.map(k=>k===catEditTarget?val:k);
+  t.open[val]=t.open[catEditTarget]; delete t.open[catEditTarget];
   if(activeTab===catEditTarget)activeTab=val;
+  if(addSel===catEditTarget)addSel=val;
   catEditTarget=null;
-  document.getElementById('cat-modal').classList.remove('visible');
+  $('cat-modal').classList.remove('visible');
   save(); render(); showToast('カテゴリ名を変更しました');
 };
-document.getElementById('cat-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveCatModal();});
+$('cat-modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.saveCatModal();});
 
-// ── Category move ──
 window.moveCat=function(cat,dir,e){
   e.stopPropagation();
-  const idx=catOrder.indexOf(cat);
+  const t=cur();
+  const list=cats();
+  const idx=list.indexOf(cat);
   const newIdx=idx+dir;
-  if(newIdx<0||newIdx>=catOrder.length)return;
-  [catOrder[idx],catOrder[newIdx]]=[catOrder[newIdx],catOrder[idx]];
+  if(idx<0||newIdx<0||newIdx>=list.length)return;
+  [list[idx],list[newIdx]]=[list[newIdx],list[idx]];
+  t.catOrder=list;
   save(); render();
 };
 
-// ── Item move ──
+// ── Items ──
 window.moveItem=function(cat,idx,dir){
-  const items=data[cat];
+  const items=cur().data[cat];
   const newIdx=idx+dir;
   if(newIdx<0||newIdx>=items.length)return;
   [items[idx],items[newIdx]]=[items[newIdx],items[idx]];
@@ -394,70 +622,101 @@ window.moveItem=function(cat,idx,dir){
 };
 
 window.cycleState=function(cat,idx,mi){
-  const item=data[cat][idx];
-  if(!Array.isArray(item.states)||item.states.length<4)item.states=[0,0,0,0];
+  const item=cur().data[cat][idx];
   item.states[mi]=(item.states[mi]+1)%3;
-  save(); renderSections(); renderProgress();
+  save(); renderSections();
 };
 
-window.toggleSection=function(cat){open[cat]=!open[cat];save();renderSections();};
-window.setTab=function(t){activeTab=t;render();};
+window.toggleSection=function(cat){const t=cur();t.open[cat]=t.open[cat]===false;save();renderSections();};
+window.setTab=function(c){activeTab=c;render();};
 
 window.deleteItem=function(cat,idx){
-  if(!confirm('「'+data[cat][idx].label+'」を削除しますか？'))return;
-  data[cat].splice(idx,1);
-  if(data[cat].length===0){delete data[cat];catOrder=catOrder.filter(k=>k!==cat);}
+  const t=cur();
+  if(!confirm('「'+t.data[cat][idx].label+'」を削除しますか？'))return;
+  t.data[cat].splice(idx,1);
+  if(t.data[cat].length===0){
+    delete t.data[cat]; delete t.open[cat];
+    t.catOrder=t.catOrder.filter(k=>k!==cat);
+  }
   save(); render();
 };
 window.toggleEditRow=function(id){
-  const row=document.getElementById('edit-row-'+id);
+  const row=$('edit-row-'+id);
   if(!row)return;
   row.classList.toggle('visible');
   if(row.classList.contains('visible'))row.querySelector('input').focus();
 };
 window.saveEdit=function(cat,idx,id){
-  const val=document.getElementById('edit-input-'+id).value.trim();
+  const val=$('edit-input-'+id).value.trim();
   if(!val)return;
-  data[cat][idx].label=val;
+  cur().data[cat][idx].label=val;
   save(); render();
 };
 
+// ── Render ──
+function renderTripTabs(){
+  $('trip-tabs').innerHTML=tripOrder.map(id=>{
+    const t=trips[id], act=id===activeTripId;
+    return `<div class="trip-tab ${act?'active':''}" onclick="setTrip('${id}')"><span class="trip-name">${esc(t.name)}</span>${act?`<button class="trip-act" onclick="openTripRename('${id}',event)" title="名前を変更">✏️</button><button class="trip-act" onclick="deleteTrip('${id}',event)" title="このリストを削除">🗑</button>`:''}</div>`;
+  }).join('')+`<button class="trip-add" onclick="openTripAdd()">＋ 追加</button>`;
+}
+
 function renderProgress(){
-  document.getElementById('progress-rows').innerHTML=members.map((name,mi)=>{
+  $('progress-rows').innerHTML=members.map((name,mi)=>{
     const{done,total}=memberProgress(mi);
     const pct=total?Math.round(done/total*100):0;
     return`<div class="progress-row">
-      <span class="prog-name" onclick="openMembersModal()" title="クリックして名前を変更">${name}</span>
+      <span class="prog-name" onclick="openMembersModal()" title="クリックして名前を変更">${esc(name)}</span>
       <div class="prog-bar"><div class="prog-fill m${mi}-color" style="width:${pct}%"></div></div>
       <span class="prog-label">${done}/${total}</span>
     </div>`;
   }).join('');
-  const items=activeTab==="すべて"?allItems():(data[activeTab]||[]);
+  const items=activeTab==="すべて"?allItems():(cur().data[activeTab]||[]);
   const allDone=items.length>0&&members.every((_,mi)=>items.every(i=>i.states[mi]===1||i.states[mi]===2));
-  document.getElementById('done-banner').innerHTML=allDone?'<div class="done-banner"><div class="emoji">✈️</div><p>全員の準備完了！いってらっしゃい</p></div>':'';
+  $('done-banner').innerHTML=allDone?'<div class="done-banner"><div class="emoji">✈️</div><p>全員の準備完了！いってらっしゃい</p></div>':'';
 }
 
+function updateNewCatField(){
+  const isNew=$('new-cat').value===NEW_CAT;
+  $('new-cat-name').style.display=isNew?'':'none';
+}
+window.onCatSelectChange=function(){
+  addSel=$('new-cat').value;
+  updateNewCatField();
+  if(addSel===NEW_CAT)$('new-cat-name').focus();
+};
+
 function renderTabs(){
-  document.getElementById('tabs').innerHTML=["すべて",...cats()].map(t=>
-    `<button class="tab ${t===activeTab?'active':''}" onclick="setTab('${t}')">${t==="すべて"?"🗂️ すべて":(ICONS[t]||"📦")+" "+t}</button>`
+  const list=cats();
+  $('tabs').innerHTML=["すべて",...list].map(c=>
+    `<button class="tab ${c===activeTab?'active':''}" onclick="setTab('${c}')">${c==="すべて"?"🗂️ すべて":(ICONS[c]||"📦")+" "+esc(c)}</button>`
   ).join('');
-  document.getElementById('new-cat').innerHTML=cats().map(c=>`<option value="${c}">${c}</option>`).join('');
+  const sel=$('new-cat');
+  sel.innerHTML=list.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')+`<option value="${NEW_CAT}">＋ 新規</option>`;
+  sel.value=(addSel===NEW_CAT||list.includes(addSel))?addSel:(list[0]||NEW_CAT);
+  updateNewCatField();
 }
 
 function renderSections(){
+  const t=cur();
   const allCats=cats();
+  if(!allCats.length){
+    $('sections').innerHTML=`<div class="empty-card"><div class="big">📝</div><b>このリストはまだ空です</b><br>下の入力欄に<b>アイテム名</b>と<b>カテゴリ名</b>を入力して<br>「＋」を押すと追加できます</div>`;
+    renderProgress();
+    return;
+  }
   const showCats=activeTab==="すべて"?allCats:allCats.filter(c=>c===activeTab);
-  document.getElementById('sections').innerHTML=showCats.map(cat=>{
-    const items=data[cat]||[];
+  $('sections').innerHTML=showCats.map(cat=>{
+    const items=t.data[cat]||[];
     const secDone=items.length>0&&members.every((_,mi)=>items.every(i=>i.states[mi]===1||i.states[mi]===2));
-    const isOpen=open[cat]!==false;
+    const isOpen=t.open[cat]!==false;
     const sc=cat.replace(/'/g,"&#39;");
     const catIdx=allCats.indexOf(cat);
     const isFirst=catIdx===0, isLast=catIdx===allCats.length-1;
     return`<div class="section">
   <div class="section-head">
     <span class="section-icon">${ICONS[cat]||'📦'}</span>
-    <span class="section-name" onclick="toggleSection('${sc}')">${cat}</span>
+    <span class="section-name" onclick="toggleSection('${sc}')">${esc(cat)}</span>
     <button class="cat-edit-btn" onclick="openCatEditModal('${sc}',event)" title="カテゴリ名を編集">✏️</button>
     <button class="cat-move-btn" onclick="moveCat('${sc}',-1,event)" title="上へ" ${isFirst?'disabled':''}>▲</button>
     <button class="cat-move-btn" onclick="moveCat('${sc}',1,event)" title="下へ" ${isLast?'disabled':''}>▼</button>
@@ -466,11 +725,10 @@ function renderSections(){
   </div>
   ${isOpen?`<div class="col-header">
     <span class="col-header-label">アイテム</span>
-    <div class="col-header-members">${members.map((m,mi)=>`<span class="col-member-label" style="color:${M_COLORS[mi]};">${m}</span>`).join('')}</div>
+    <div class="col-header-members">${members.map((m,mi)=>`<span class="col-member-label" style="color:${M_COLORS[mi]};">${esc(m)}</span>`).join('')}</div>
   </div>
   <div class="items">${items.map((item,idx)=>{
     const id=cat+'_'+idx;
-    const sl=item.label.replace(/'/g,"&#39;").replace(/"/g,"&quot;");
     const isFirstItem=idx===0, isLastItem=idx===items.length-1;
     return`<div class="item-row">
   <div class="item-main">
@@ -478,51 +736,64 @@ function renderSections(){
       <button class="item-move-btn" onclick="moveItem('${sc}',${idx},-1)" title="上へ" ${isFirstItem?'disabled':''}>▲</button>
       <button class="item-move-btn" onclick="moveItem('${sc}',${idx},1)" title="下へ" ${isLastItem?'disabled':''}>▼</button>
     </div>
-    <span class="item-text">${item.label}</span>
-    <button class="item-edit-btn" onclick="toggleEditRow('${id}')">✏️</button>
+    <span class="item-text">${esc(item.label)}</span>
+    <button class="item-edit-btn" onclick="toggleEditRow('${esc(id)}')">✏️</button>
     <button class="item-del-btn" onclick="deleteItem('${sc}',${idx})">×</button>
   </div>
-  <div class="item-edit-row" id="edit-row-${id}">
-    <input class="item-edit-input" id="edit-input-${id}" value="${sl}" onkeydown="if(event.key==='Enter')saveEdit('${sc}',${idx},'${id}')" />
-    <button class="item-save-btn" onclick="saveEdit('${sc}',${idx},'${id}')">保存</button>
+  <div class="item-edit-row" id="edit-row-${esc(id)}">
+    <input class="item-edit-input" id="edit-input-${esc(id)}" value="${esc(item.label)}" onkeydown="if(event.key==='Enter')saveEdit('${sc}',${idx},'${esc(id)}')" />
+    <button class="item-save-btn" onclick="saveEdit('${sc}',${idx},'${esc(id)}')">保存</button>
   </div>
   <div class="item-members">
     <div class="item-members-label"></div>
-    ${members.map((_,mi)=>{const s=item.states?item.states[mi]||0:0;return`<div class="member-cb-wrap"><div class="mcb m${mi}" data-state="${s}" onclick="cycleState('${sc}',${idx},${mi})">${s===1?'✓':s===2?'−':''}</div></div>`;}).join('')}
+    ${members.map((_,mi)=>{const s=item.states[mi]||0;return`<div class="member-cb-wrap"><div class="mcb m${mi}" data-state="${s}" onclick="cycleState('${sc}',${idx},${mi})">${s===1?'✓':s===2?'−':''}</div></div>`;}).join('')}
   </div>
 </div>`;}).join('')}</div>`:''}
 </div>`;}).join('');
   renderProgress();
 }
 
-function render(){renderTitle();renderTabs();renderSections();}
+function render(){
+  const t=cur();
+  if(activeTab!=="すべて"&&!t.data[activeTab])activeTab="すべて";
+  renderTitle(); renderTripTabs(); renderTabs(); renderSections();
+}
 
 window.addItem=function(){
-  const input=document.getElementById('new-item');
-  const cat=document.getElementById('new-cat').value;
+  const t=cur();
+  const input=$('new-item'), nameInput=$('new-cat-name');
   const label=input.value.trim();
   if(!label){input.focus();return;}
-  if(!data[cat]){data[cat]=[];open[cat]=true;catOrder.push(cat);}
-  data[cat].push({label,states:[0,0,0,0]});
+  let cat=$('new-cat').value;
+  if(cat===NEW_CAT){
+    cat=sanitizeName(nameInput.value);
+    if(!cat){showToast('カテゴリ名を入力してください');nameInput.focus();return;}
+  }
+  if(!t.data[cat]){t.data[cat]=[];t.open[cat]=true;t.catOrder.push(cat);}
+  t.data[cat].push({label,states:[0,0,0,0]});
   if(activeTab!=="すべて"&&activeTab!==cat)activeTab=cat;
-  input.value='';
+  addSel=cat;
+  input.value=''; nameInput.value='';
   save(); render(); showToast('「'+label+'」を追加しました');
+  input.focus();
 };
 
 window.resetAll=function(){
-  if(!confirm('全員のチェックをリセットしますか？'))return;
-  cats().forEach(cat=>{(data[cat]||[]).forEach(item=>{item.states=[0,0,0,0];});});
+  const t=cur();
+  if(!confirm('「'+t.name+'」の全員のチェックをリセットしますか？'))return;
+  Object.values(t.data).forEach(items=>items.forEach(item=>{item.states=[0,0,0,0];}));
   save(); render(); showToast('チェックをリセットしました');
 };
 
 function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
+  const el=$('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2200);
 }
 window.showToast=showToast;
 
-document.getElementById('new-item').addEventListener('keydown',e=>{if(e.key==='Enter')window.addItem();});
+$('new-item').addEventListener('keydown',e=>{if(e.key==='Enter')window.addItem();});
+$('new-cat-name').addEventListener('keydown',e=>{if(e.key==='Enter')window.addItem();});
 
 // PWA
 function makeIcon(size){
@@ -538,7 +809,7 @@ function makeIcon(size){
   return c.toDataURL('image/png');
 }
 const manifest={name:"旅行の持ち物リスト",short_name:"旅行リスト",start_url:"./",display:"standalone",background_color:"#18181b",theme_color:"#18181b",lang:"ja",icons:[{src:makeIcon(192),sizes:"192x192",type:"image/png"},{src:makeIcon(512),sizes:"512x512",type:"image/png"}]};
-document.getElementById('manifest-link').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));
+$('manifest-link').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));
 </script>
 </body>
 </html>
